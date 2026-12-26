@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف زياد ودنيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #f9f6f0;
+      --card-bg: #ffffff;
+      --gold: #b89552;
+      --gold-dark: #947438;
+      --text-main: #2d2926;
+      --text-muted: #6e655f;
+      --border-soft: #e6dfd1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(45, 41, 38, 0.08);
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 149, 82, 0.35);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .names {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 10px 0 6px;
+      line-height: 1.4;
+    }
+
+    .names span {
+      display: block;
+      color: var(--gold);
+      font-size: 1.7rem;
+      margin: 2px 0;
+    }
+
+    .divider {
+      width: 70px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto;
+      opacity: 0.7;
+    }
+
+    .details {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .details strong {
+      color: var(--gold-dark);
+    }
+
+    .countdown-title {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .time-box {
+      background: var(--bg-color);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 4px;
+    }
+
+    .time-box .num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      display: block;
+    }
+
+    .time-box .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .finished-msg {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 24px;
+      padding: 12px;
+      background: var(--bg-color);
+      border-radius: 12px;
+    }
+
+    .rsvp-section {
+      background: var(--bg-color);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-soft);
+      text-align: right;
+    }
+
+    .rsvp-section label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-section input,
+    .rsvp-section select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-location {
+      background: var(--gold);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .btn-location:hover {
+      background: var(--gold-dark);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      opacity: 0.92;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="bismillah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div>
+    <p class="subtitle">بكل حب وسعادة نتشرف بدعوتكم لمشاركتنا فرحتنا بحفل زفاف</p>
+
+    <div class="names">
+      زياد
+      <span>&amp;</span>
+      دنيا
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="details">
+      <div><strong>التاريخ:</strong> الثلاثاء 30 مارس 2027</div>
+      <div><strong>الموعد:</strong> الساعة 8:00 مساءً</div>
+      <div><strong>المكان:</strong> سيتم تحديد القاعة قريباً</div>
+    </div>
+
+    <div class="countdown-title">المتبقي على يومنا المميز</div>
+    <div id="countdown-wrapper">
+      <div class="countdown">
+        <div class="time-box">
+          <span class="num" id="days">00</span>
+          <span class="label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="hours">00</span>
+          <span class="label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="minutes">00</span>
+          <span class="label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="num" id="seconds">00</span>
+          <span class="label">ثانية</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="location-btn" class="btn btn-location" onclick="openLocation()">
+      📍 موقع القاعة (سيتم إضافته قريباً)
+    </button>
+
+    <div class="rsvp-section">
+      <label for="guest-name">الاسم الكريم</label>
+      <input type="text" id="guest-name" placeholder="اكتب اسمك هنا" />
+
+      <label for="guest-count">عدد الأفراد</label>
+      <select id="guest-count">
+        <option value="1">شخص واحد</option>
+        <option value="2">شخصان</option>
+        <option value="3">3 أشخاص</option>
+        <option value="4">4 أشخاص</option>
+        <option value="5+">5 أشخاص أو أكثر</option>
+      </select>
+
+      <button type="button" class="btn btn-whatsapp" onclick="sendWhatsApp()">
+        تأكيد الحضور عبر واتساب
+      </button>
+    </div>
+
+    <div class="footer-note">حضوركم يضاعف فرحتنا ♥</div>
+  </div>
+
+  <div id="toast" class="toast">سيتم إضافة موقع القاعة قريباً إن شاء الله</div>
+
+  <script>
+    const CONFIG = {
+      eventDate: "2027-03-30T20:00:00+02:00",
+      locationUrl: "", // ضع رابط Google Maps هنا عند تحديد القاعة
+      whatsappNumber: "201109138404",
+      coupleText: "زياد ودنيا"
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function openLocation() {
+      if (CONFIG.locationUrl) {
+        window.open(CONFIG.locationUrl, "_blank", "noopener");
+      } else {
+        showToast("سيتم إضافة موقع القاعة قريباً إن شاء الله");
+      }
+    }
+
+    const targetTime = new Date(CONFIG.eventDate).getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown-wrapper").innerHTML =
+          '<div class="finished-msg">ألف مبروك لزياد ودنيا! حان وقت الفرح 🎉</div>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function sendWhatsApp() {
+      const name = document.getElementById("guest-name").value.trim();
+      const count = document.getElementById("guest-count").value;
+
+      if (!name) {
+        showToast("من فضلك اكتب اسمك أولاً لتأكيد الحضور");
+        document.getElementById("guest-name").focus();
+        return;
+      }
+
+      const message =
+        `السلام عليكم، ألف مبروك لـ ${CONFIG.coupleText}!\n` +
+        `أؤكد حضوري لحفل الزفاف يوم 30/3/2027.\n` +
+        `الاسم: ${name}\n` +
+        `عدد الأفراد: ${count}`;
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
