@@ -54,7 +54,7 @@
       text-align: center;
       padding: 32px 24px;
       background:
-        radial-gradient(circle at 50% 25%, rgba(166, 124, 55, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 42%, rgba(166, 124, 55, 0.24), transparent 58%),
         linear-gradient(170deg, #fcf9f4 0%, #ede1cb 100%);
       transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s;
     }
@@ -72,14 +72,32 @@
       color: var(--accent-dark);
       letter-spacing: 0.5px;
       margin-bottom: 14px;
-      animation: fadeUp 0.8s ease both;
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .gate-names-box {
+      position: relative;
+      padding: 16px 26px;
+      margin-bottom: 30px;
+      animation: namesReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .gate-names-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 1px solid rgba(166, 124, 55, 0.35);
+      background: rgba(255, 253, 249, 0.55);
+      box-shadow: 0 12px 32px rgba(166, 124, 55, 0.14);
+      z-index: -1;
+      animation: haloPulse 3.2s ease-in-out infinite;
     }
 
     .gate-names {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
       font-size: 3.1rem;
       line-height: 1.42;
-      margin-bottom: 30px;
       background: linear-gradient(
         110deg,
         #231f1d 18%,
@@ -92,7 +110,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: shimmer 5s linear infinite, fadeUp 1s ease both;
+      animation: shimmer 5s linear infinite;
     }
 
     .gate-names .flourish {
@@ -121,11 +139,11 @@
       font-family: 'Tajawal', sans-serif;
       font-size: 1.08rem;
       font-weight: 700;
-      padding: 14px 36px;
+      padding: 14px 38px;
       border-radius: 999px;
       box-shadow: 0 10px 26px rgba(125, 91, 36, 0.32);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: fadeUp 1.2s ease both;
+      animation: btnReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
     }
 
     .gate-btn:active {
@@ -249,18 +267,20 @@
       font-size: 0.98rem;
       color: var(--accent-dark);
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
-    .scroll-cta {
-      display: inline-block;
+    .scroll-hint {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
       text-decoration: none;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: #fff;
-      padding: 12px 28px;
-      border-radius: 999px;
+      color: var(--accent-dark);
       font-weight: 700;
       font-size: 0.95rem;
+      padding: 8px 16px;
+      animation: floatArrow 2s ease-in-out infinite;
     }
 
     .section {
@@ -432,8 +452,24 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes namesReveal {
+      from { opacity: 0; transform: scale(0.9) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes btnReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes floatArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
     }
     @keyframes shimmer {
       0% { background-position: 200% center; }
@@ -460,10 +496,12 @@
   <!-- شاشة البداية -->
   <div id="gate" class="gate">
     <div class="gate-label">دعوة زفاف</div>
-    <div class="gate-names">
-      <span class="flourish">✦</span>زياد<span class="flourish">✦</span>
-      <span class="amp">❦</span>
-      <span class="flourish">✦</span>دنيا<span class="flourish">✦</span>
+    <div class="gate-names-box">
+      <div class="gate-names">
+        <span class="flourish">✦</span>زياد<span class="flourish">✦</span>
+        <span class="amp">❦</span>
+        <span class="flourish">✦</span>دنيا<span class="flourish">✦</span>
+      </div>
     </div>
     <button type="button" class="gate-btn" onclick="openInvitation()">
       تفاصيل الدعوة
@@ -510,7 +548,10 @@
 
         <p class="hero-date">الثلاثاء 30 مارس 2027 • الساعة 7:00 مساءً</p>
         <p class="hero-venue">قاعة كنوز - الأميرية</p>
-        <a class="scroll-cta" href="#details">العداد والمكان ↓</a>
+        <a class="scroll-hint" href="#details">
+          <span>اسحب لتحت واكتشف الحكاية</span>
+          <span>↓</span>
+        </a>
       </div>
     </section>
 
@@ -580,7 +621,7 @@
     const VENUE_NAME = "قاعة كنوز - الأميرية";
 
     const music = document.getElementById("bg-music");
-    music.volume = 1.0; // أقصى صوت للأغنية
+    music.volume = 1.0;
 
     function openInvitation() {
       document.getElementById("gate").classList.add("opened");
