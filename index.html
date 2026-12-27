@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>زياد &amp; دنيا | دعوة زفاف</title>
   <meta property="og:title" content="دعوة زفاف زياد ودنيا" />
-  <meta property="og:description" content="الثلاثاء 30 مارس 2027 — نتشرف بحضوركم" />
+  <meta property="og:description" content="الثلاثاء 30 مارس 2027 — الساعة 7:00 مساءً — قاعة كنوز - الأميرية" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,11 +13,12 @@
   <style>
     :root {
       --bg: #f6f2eb;
-      --surface: #ffffff;
+      --surface: #fffdf9;
       --ink: #231f1d;
       --muted: #6c645e;
       --accent: #a67c37;
-      --accent-soft: #eadcc3;
+      --accent-light: #e4cfa3;
+      --accent-dark: #7d5b24;
       --line: #e5ddd0;
     }
 
@@ -28,7 +29,17 @@
       font-family: 'Tajawal', sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .page {
@@ -36,86 +47,169 @@
       margin: 0 auto;
       background: var(--surface);
       min-height: 100vh;
-      box-shadow: 0 0 50px rgba(35, 31, 29, 0.08);
+      box-shadow: 0 0 55px rgba(35, 31, 29, 0.1);
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
     }
+
+    /* زخارف الزوايا في الـ Hero */
+    .corner {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; }
+    .corner.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner.br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
 
     /* 1. Hero Section */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 56px 24px;
+      padding: 64px 24px;
       background:
-        radial-gradient(circle at 50% 20%, rgba(166, 124, 55, 0.16), transparent 55%),
-        linear-gradient(180deg, #fbf8f3 0%, #efe6d7 100%);
+        radial-gradient(circle at 50% 18%, rgba(166, 124, 55, 0.2), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(228, 207, 163, 0.35), transparent 50%),
+        linear-gradient(180deg, #fcf9f4 0%, #efe4d1 100%);
       border-bottom: 1px solid var(--line);
     }
 
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1s ease both;
+    }
+
     .hero-tag {
-      font-size: 0.85rem;
-      letter-spacing: 1px;
-      color: var(--accent);
-      background: rgba(255,255,255,0.75);
-      border: 1px solid var(--accent-soft);
-      padding: 5px 14px;
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--accent-light);
+      padding: 6px 18px;
       border-radius: 999px;
       margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(166, 124, 55, 0.12);
     }
 
     .hero-names {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: 2.85rem;
-      line-height: 1.35;
-      color: var(--ink);
-      margin-bottom: 12px;
+      font-size: 3rem;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      background: linear-gradient(
+        110deg,
+        #231f1d 18%,
+        #a67c37 44%,
+        #e4cfa3 50%,
+        #a67c37 56%,
+        #231f1d 82%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5.5s linear infinite;
+    }
+
+    .hero-names .flourish {
+      color: var(--accent);
+      -webkit-text-fill-color: var(--accent);
+      font-size: 1.5rem;
+      margin: 0 6px;
+      vertical-align: middle;
     }
 
     .hero-names .amp {
       display: block;
       font-family: 'Amiri', serif;
       color: var(--accent);
-      font-size: 1.9rem;
+      -webkit-text-fill-color: var(--accent);
+      font-size: 2rem;
+      margin: 2px 0;
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+
+    .ornament-divider {
+      width: 170px;
+      height: 22px;
+      margin: 14px auto 16px;
+      color: var(--accent);
     }
 
     .hero-date {
       font-size: 1.05rem;
       color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .hero-venue {
+      font-size: 0.96rem;
+      color: var(--accent-dark);
+      font-weight: 700;
       margin-bottom: 28px;
     }
 
     .scroll-cta {
+      display: inline-block;
       text-decoration: none;
-      background: var(--ink);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
       color: #fff;
-      padding: 12px 26px;
+      padding: 13px 30px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 22px rgba(125, 91, 36, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .scroll-cta:active {
+      transform: scale(0.96);
     }
 
     /* Sections */
     .section {
-      padding: 36px 22px;
+      padding: 40px 22px;
       border-bottom: 1px solid var(--line);
       text-align: center;
+      position: relative;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-title {
       font-family: 'Amiri', serif;
-      font-size: 1.7rem;
-      color: var(--accent);
-      margin-bottom: 10px;
+      font-size: 1.85rem;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
     }
 
     .verse {
       font-family: 'Amiri', serif;
-      font-size: 1.2rem;
+      font-size: 1.28rem;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      line-height: 1.9;
     }
 
     .lead {
@@ -128,20 +222,21 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 22px;
     }
 
     .timer-cell {
-      background: var(--bg);
-      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #faf6ef 0%, #f1e8d8 100%);
+      border: 1px solid var(--accent-light);
       border-radius: 16px;
       padding: 14px 6px;
+      box-shadow: 0 6px 16px rgba(166, 124, 55, 0.08);
     }
 
     .timer-cell b {
       display: block;
-      font-size: 1.55rem;
-      color: var(--ink);
+      font-size: 1.6rem;
+      color: var(--accent-dark);
       font-variant-numeric: tabular-nums;
     }
 
@@ -150,26 +245,53 @@
       color: var(--muted);
     }
 
+    .pulse-tick {
+      animation: tickPop 0.35s ease;
+    }
+
     /* Info cards */
     .info-list {
       display: grid;
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: right;
     }
 
     .info-card {
       background: var(--bg);
       border: 1px solid var(--line);
+      border-right: 3px solid var(--accent);
       border-radius: 16px;
       padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(35, 31, 29, 0.04);
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
     }
 
     .info-card small {
-      color: var(--accent);
+      color: var(--accent-dark);
       font-weight: 700;
       display: block;
-      margin-bottom: 2px;
+      font-size: 0.82rem;
+    }
+
+    .info-card div.val {
+      font-weight: 500;
+      color: var(--ink);
     }
 
     .btn {
@@ -186,12 +308,22 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 14px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
 
-    .btn-gold { background: var(--accent); color: #fff; }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(125, 91, 36, 0.24);
+    }
+
     .btn-outline {
-      background: transparent;
+      background: #fff;
       color: var(--ink);
       border: 1px solid var(--line);
     }
@@ -203,32 +335,92 @@
     }
 
     .footer {
-      padding: 26px 20px 38px;
+      padding: 30px 20px 42px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      background: var(--bg);
+      background: linear-gradient(180deg, #f6f2eb 0%, #ede3d1 100%);
+    }
+
+    .footer strong {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -20% center; }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    @keyframes tickPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
     }
   </style>
 </head>
 <body>
+
+  <!-- جزيئات ذهبية هادية في الخلفية -->
+  <canvas id="particles-canvas"></canvas>
 
   <!-- ملف الأغنية في الخلفية بدون أي زرار -->
   <audio id="bg-music" src="song.mp3" autoplay loop preload="auto"></audio>
 
   <main class="page">
     <section class="hero">
-      <span class="hero-tag">SAVE THE DATE</span>
-      <h1 class="hero-names">
-        ✦ زياد ✦
-        <span class="amp">❦</span>
-        ✦ دنيا ✦
-      </h1>
-      <p class="hero-date">الثلاثاء 30 مارس 2027 • 8:00 مساءً</p>
-      <a class="scroll-cta" href="#details">تفاصيل الدعوة ↓</a>
+      <svg class="corner tl" viewBox="0 0 60 60" fill="none">
+        <path d="M2 58V14C2 7.37258 7.37258 2 14 2H58" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 12C18 12 22 18 22 24C16 24 12 18 12 12Z" fill="currentColor" opacity="0.45"/>
+        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner tr" viewBox="0 0 60 60" fill="none">
+        <path d="M2 58V14C2 7.37258 7.37258 2 14 2H58" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 12C18 12 22 18 22 24C16 24 12 18 12 12Z" fill="currentColor" opacity="0.45"/>
+        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner bl" viewBox="0 0 60 60" fill="none">
+        <path d="M2 58V14C2 7.37258 7.37258 2 14 2H58" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 12C18 12 22 18 22 24C16 24 12 18 12 12Z" fill="currentColor" opacity="0.45"/>
+        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner br" viewBox="0 0 60 60" fill="none">
+        <path d="M2 58V14C2 7.37258 7.37258 2 14 2H58" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 12C18 12 22 18 22 24C16 24 12 18 12 12Z" fill="currentColor" opacity="0.45"/>
+        <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-inner">
+        <span class="hero-tag">SAVE THE DATE</span>
+        <h1 class="hero-names">
+          <span class="flourish">✦</span>زياد<span class="flourish">✦</span>
+          <span class="amp">❦</span>
+          <span class="flourish">✦</span>دنيا<span class="flourish">✦</span>
+        </h1>
+
+        <svg class="ornament-divider" viewBox="0 0 180 24" fill="none">
+          <line x1="0" y1="12" x2="70" y2="12" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+          <path d="M90 3L99 12L90 21L81 12L90 3Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.22"/>
+          <line x1="110" y1="12" x2="180" y2="12" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+        </svg>
+
+        <p class="hero-date">الثلاثاء 30 مارس 2027 • الساعة 7:00 مساءً</p>
+        <p class="hero-venue">قاعة كنوز - الأميرية</p>
+        <a class="scroll-cta" href="#details">تفاصيل الدعوة ↓</a>
+      </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <div class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div>
       <p class="lead">بكل حب وسعادة نتشرف بدعوتكم لمشاركتنا فرحتنا وبداية فصل جديد من حياتنا.</p>
 
@@ -240,71 +432,92 @@
       </div>
     </section>
 
-    <section class="section" id="details">
+    <section class="section reveal" id="details">
       <h2 class="section-title">الموعد والمكان</h2>
+      <svg class="ornament-divider" viewBox="0 0 180 24" fill="none" style="margin-top:4px;">
+        <line x1="0" y1="12" x2="70" y2="12" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+        <circle cx="90" cy="12" r="4" fill="currentColor" opacity="0.7"/>
+        <line x1="110" y1="12" x2="180" y2="12" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+      </svg>
+
       <div class="info-list">
         <div class="info-card">
-          <small>التاريخ</small>
-          <div>الثلاثاء 30 مارس 2027</div>
+          <div class="info-icon">📅</div>
+          <div>
+            <small>التاريخ</small>
+            <div class="val">الثلاثاء 30 مارس 2027</div>
+          </div>
         </div>
         <div class="info-card">
-          <small>التوقيت</small>
-          <div>الساعة 8:00 مساءً</div>
+          <div class="info-icon">🕖</div>
+          <div>
+            <small>التوقيت</small>
+            <div class="val">الساعة 7:00 مساءً</div>
+          </div>
         </div>
         <div class="info-card">
-          <small>القاعة</small>
-          <div>محددة على خرائط جوجل (يمكنك تعديل الاسم هنا لاحقاً)</div>
+          <div class="info-icon">🏛️</div>
+          <div>
+            <small>القاعة</small>
+            <div class="val">قاعة كنوز - الأميرية</div>
+          </div>
         </div>
       </div>
 
       <a class="btn btn-gold" href="https://goo.gl/maps/YsqYKDZfAzkTzD616" target="_blank" rel="noopener">
-        📍 فتح موقع القاعة
+        📍 فتح موقع القاعة على الخريطة
       </a>
 
       <div class="row-2">
-        <button class="btn btn-outline" type="button" onclick="addCalendar()">📅 للتقويم</button>
-        <button class="btn btn-outline" type="button" onclick="sharePage()">🔗 مشاركة</button>
+        <button class="btn btn-outline" type="button" onclick="addCalendar()">📅 أضف للتقويم</button>
+        <button class="btn btn-outline" type="button" onclick="sharePage()">🔗 مشاركة الدعوة</button>
       </div>
     </section>
 
     <footer class="footer">
-      زياد &amp; دنيا — حضوركم يضاعف فرحتنا ♥
+      <strong>زياد &amp; دنيا</strong>
+      حضوركم يضاعف فرحتنا ♥
     </footer>
   </main>
 
   <script>
-    const EVENT_ISO = "2027-03-30T20:00:00+02:00";
+    const EVENT_ISO = "2027-03-30T19:00:00+02:00";
     const MAP_URL = "https://goo.gl/maps/YsqYKDZfAzkTzD616";
+    const VENUE_NAME = "قاعة كنوز - الأميرية";
 
-    // تشغيل الأغنية تلقائياً في الخلفية (أو مع أول لمسة/سكرول لو المتصفح منعها)
+    // تشغيل الأغنية تلقائياً في الخلفية
     const music = document.getElementById("bg-music");
     music.volume = 0.5;
 
     function tryPlayMusic() {
       music.play().then(() => {
-        // أول ما تشتغل نشيل المستمعين عشان ما تتكررش
         document.removeEventListener("click", tryPlayMusic);
         document.removeEventListener("touchstart", tryPlayMusic);
         document.removeEventListener("scroll", tryPlayMusic);
-      }).catch(() => {
-        // المتصفح لسه مانع التشغيل، هتستنى أول تفاعل
-      });
+      }).catch(() => {});
     }
-
-    // محاولة التشغيل فوراً عند فتح الصفحة
     tryPlayMusic();
-
-    // ضمان التشغيل مع أول لمسة أو تمرير على الموبايل
     document.addEventListener("click", tryPlayMusic, { passive: true });
     document.addEventListener("touchstart", tryPlayMusic, { passive: true });
     document.addEventListener("scroll", tryPlayMusic, { passive: true });
+
+    // ظهور تدريجي للأقسام مع السكرول
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     // العداد التنازلي
     const target = new Date(EVENT_ISO).getTime();
     function tick() {
       const diff = target - Date.now();
       if (diff <= 0) {
-        document.getElementById("timer").innerHTML = '<div style="grid-column:1/-1;font-weight:700;color:#a67c37">ألف مبروك! يوم الفرح وصل 🎉</div>';
+        document.getElementById("timer").innerHTML =
+          '<div style="grid-column:1/-1;font-weight:700;color:#7d5b24;padding:10px">ألف مبروك! يوم الفرح وصل 🎉</div>';
         return;
       }
       const d = Math.floor(diff / 86400000);
@@ -314,16 +527,24 @@
       document.getElementById("d").textContent = String(d).padStart(2, "0");
       document.getElementById("h").textContent = String(h).padStart(2, "0");
       document.getElementById("m").textContent = String(m).padStart(2, "0");
-      document.getElementById("s").textContent = String(s).padStart(2, "0");
+
+      const secEl = document.getElementById("s");
+      secEl.textContent = String(s).padStart(2, "0");
+      secEl.classList.remove("pulse-tick");
+      void secEl.offsetWidth;
+      secEl.classList.add("pulse-tick");
     }
     tick();
     setInterval(tick, 1000);
 
+    // إضافة للتقويم (7 مساءً بتوقيت القاهرة = 17:00 UTC)
     function addCalendar() {
       const ics = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
-        "DTSTART:20270330T180000Z", "DTEND:20270330T220000Z",
-        "SUMMARY:حفل زفاف زياد ودنيا", `LOCATION:${MAP_URL}`,
+        "DTSTART:20270330T170000Z", "DTEND:20270330T210000Z",
+        "SUMMARY:حفل زفاف زياد ودنيا",
+        `LOCATION:${VENUE_NAME} - ${MAP_URL}`,
+        `DESCRIPTION:دعوة لحضور حفل زفاف زياد ودنيا في ${VENUE_NAME}`,
         "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
@@ -337,11 +558,61 @@
 
     async function sharePage() {
       if (navigator.share) {
-        try { await navigator.share({ title: "دعوة زفاف زياد ودنيا", url: location.href }); return; } catch (_) {}
+        try {
+          await navigator.share({
+            title: "دعوة زفاف زياد ودنيا",
+            text: `نتشرف بدعوتكم لحضور حفل زفاف زياد ودنيا يوم 30 مارس 2027 الساعة 7:00 مساءً في ${VENUE_NAME}`,
+            url: location.href
+          });
+          return;
+        } catch (_) {}
       }
       await navigator.clipboard?.writeText(location.href);
       alert("تم نسخ اللينك");
     }
+
+    // جزيئات ذهبية هادية في الخلفية
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    const particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: Math.random() * 0.45 + 0.15,
+        a: Math.random() * 0.45 + 0.2
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > canvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(166, 124, 55, ${p.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
   </script>
 </body>
 </html>
