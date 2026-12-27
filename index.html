@@ -307,6 +307,65 @@
       margin-bottom: 8px;
     }
 
+    /* قسم الحكاية المزخرف */
+    .story-chapter {
+      padding: 28px 18px;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #fcfaf5 0%, #f5ede0 100%);
+      border: 1px solid var(--accent-light);
+      border-radius: 22px;
+      box-shadow: 0 10px 26px rgba(166, 124, 55, 0.09);
+      position: relative;
+    }
+
+    .story-chapter:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-heading {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: 1.75rem;
+      color: var(--accent-dark);
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .story-heading .star {
+      color: var(--accent);
+      font-size: 1.15rem;
+      margin: 0 5px;
+    }
+
+    .story-date {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      padding: 3px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .story-photo-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--accent-light), var(--accent), var(--accent-dark));
+      box-shadow: 0 12px 26px rgba(35, 31, 29, 0.14);
+    }
+
+    .story-photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #efe6d7;
+    }
+
     .verse {
       font-family: 'Amiri', serif;
       font-size: 1.28rem;
@@ -548,14 +607,42 @@
 
         <p class="hero-date">الثلاثاء 30 مارس 2027 • الساعة 7:00 مساءً</p>
         <p class="hero-venue">قاعة كنوز - الأميرية</p>
-        <a class="scroll-hint" href="#details">
+        <a class="scroll-hint" href="#story">
           <span>اسحب لتحت واكتشف الحكاية</span>
           <span>↓</span>
         </a>
       </div>
     </section>
 
-    <section class="section reveal">
+    <!-- حكاية زياد ودنيا -->
+    <section class="section reveal" id="story">
+      <div class="story-chapter">
+        <h2 class="story-heading"><span class="star">✦</span>بداية الحكاية<span class="star">✦</span></h2>
+        <div class="story-date">26/10/2025</div>
+        <div class="story-photo-frame">
+          <img data-photo="photo 1" src="photo 1.jpg" alt="بداية الحكاية" />
+        </div>
+      </div>
+
+      <div class="story-chapter">
+        <h2 class="story-heading"><span class="star">❦</span>أول خطوة في حكاية إحنا أبطالها<span class="star">❦</span></h2>
+        <div class="story-date">30/3/2026</div>
+        <div class="story-photo-frame">
+          <img data-photo="photo 2" src="photo 2.jpg" alt="أول خطوة في حكاية إحنا أبطالها" />
+        </div>
+      </div>
+
+      <div class="story-chapter">
+        <h2 class="story-heading"><span class="star">✦</span>وعدنا إننا نبدأ حياتنا سوا<span class="star">✦</span></h2>
+        <div class="story-date">30/3/2027</div>
+        <div class="story-photo-frame">
+          <img data-photo="photo 3" src="photo 3.jpg" alt="وعدنا إننا نبدأ حياتنا سوا" />
+        </div>
+      </div>
+    </section>
+
+    <!-- تفاصيل الدعوة -->
+    <section class="section reveal" id="details">
       <div class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا ﴾</div>
       <p class="lead">بكل حب وسعادة نتشرف بدعوتكم لمشاركتنا فرحتنا وبداية فصل جديد من حياتنا.</p>
 
@@ -565,10 +652,8 @@
         <div class="timer-cell"><b id="m">00</b><span>دقيقة</span></div>
         <div class="timer-cell"><b id="s">00</b><span>ثانية</span></div>
       </div>
-    </section>
 
-    <section class="section reveal" id="details">
-      <h2 class="section-title">الموعد والمكان</h2>
+      <h2 class="section-title" style="margin-top:28px;">الموعد والمكان</h2>
       <svg class="ornament-divider" viewBox="0 0 180 24" fill="none" style="margin-top:4px;">
         <line x1="0" y1="12" x2="70" y2="12" stroke="currentColor" stroke-width="1" opacity="0.6"/>
         <circle cx="90" cy="12" r="4" fill="currentColor" opacity="0.7"/>
@@ -620,6 +705,20 @@
     const MAP_URL = "https://goo.gl/maps/YsqYKDZfAzkTzD616";
     const VENUE_NAME = "قاعة كنوز - الأميرية";
 
+    // تجربة امتدادات الصور تلقائياً (jpg / jpeg / png / webp)
+    const exts = [".jpg", ".jpeg", ".png", ".webp"];
+    document.querySelectorAll("img[data-photo]").forEach((img) => {
+      const base = img.getAttribute("data-photo");
+      let idx = 0;
+      img.onerror = () => {
+        idx += 1;
+        if (idx < exts.length) {
+          img.src = base + exts[idx];
+        }
+      };
+      img.src = base + exts[0];
+    });
+
     const music = document.getElementById("bg-music");
     music.volume = 1.0;
 
@@ -643,7 +742,7 @@
           entry.target.classList.add("show");
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     const target = new Date(EVENT_ISO).getTime();
