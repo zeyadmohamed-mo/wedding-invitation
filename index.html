@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>زياد &amp; دنيا | دعوة زفاف</title>
+  <title>دعوة زفاف | زياد &amp; دنيا</title>
   <meta property="og:title" content="دعوة زفاف زياد ودنيا" />
   <meta property="og:description" content="الثلاثاء 30 مارس 2027 — الساعة 7:00 مساءً — قاعة كنوز - الأميرية" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +42,97 @@
       z-index: 1;
     }
 
+    /* شاشة البداية قبل فتح الدعوة */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 32px 24px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(166, 124, 55, 0.22), transparent 55%),
+        linear-gradient(170deg, #fcf9f4 0%, #ede1cb 100%);
+      transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s;
+    }
+
+    .gate.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-label {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      color: var(--accent-dark);
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .gate-names {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: 3.1rem;
+      line-height: 1.42;
+      margin-bottom: 30px;
+      background: linear-gradient(
+        110deg,
+        #231f1d 18%,
+        #a67c37 44%,
+        #e4cfa3 50%,
+        #a67c37 56%,
+        #231f1d 82%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite, fadeUp 1s ease both;
+    }
+
+    .gate-names .flourish {
+      color: var(--accent);
+      -webkit-text-fill-color: var(--accent);
+      font-size: 1.55rem;
+      margin: 0 6px;
+      vertical-align: middle;
+    }
+
+    .gate-names .amp {
+      display: block;
+      font-family: 'Amiri', serif;
+      color: var(--accent);
+      -webkit-text-fill-color: var(--accent);
+      font-size: 2.05rem;
+      margin: 2px 0;
+      animation: heartbeat 2.4s ease-in-out infinite;
+    }
+
+    .gate-btn {
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(125, 91, 36, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .gate-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* صفحة الدعوة */
     .page {
       max-width: 520px;
       margin: 0 auto;
@@ -51,9 +142,16 @@
       position: relative;
       z-index: 2;
       overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
     }
 
-    /* زخارف الزوايا في الـ Hero */
+    .page.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .corner {
       position: absolute;
       width: 56px;
@@ -67,10 +165,9 @@
     .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
     .corner.br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
 
-    /* 1. Hero Section */
     .hero {
       position: relative;
-      min-height: 82vh;
+      min-height: 76vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -84,28 +181,21 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      animation: fadeUp 1s ease both;
-    }
-
     .hero-tag {
       display: inline-block;
       font-size: 0.82rem;
       letter-spacing: 2px;
       color: var(--accent-dark);
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--accent-light);
       padding: 6px 18px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 14px rgba(166, 124, 55, 0.12);
+      margin-bottom: 16px;
     }
 
     .hero-names {
       font-family: 'Aref Ruqaa', 'Amiri', serif;
-      font-size: 3rem;
+      font-size: 2.95rem;
       line-height: 1.4;
       margin-bottom: 10px;
       background: linear-gradient(
@@ -156,10 +246,10 @@
     }
 
     .hero-venue {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--accent-dark);
       font-weight: 700;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .scroll-cta {
@@ -167,19 +257,12 @@
       text-decoration: none;
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
       color: #fff;
-      padding: 13px 30px;
+      padding: 12px 28px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.96rem;
-      box-shadow: 0 8px 22px rgba(125, 91, 36, 0.28);
-      transition: transform 0.2s ease;
+      font-size: 0.95rem;
     }
 
-    .scroll-cta:active {
-      transform: scale(0.96);
-    }
-
-    /* Sections */
     .section {
       padding: 40px 22px;
       border-bottom: 1px solid var(--line);
@@ -217,7 +300,6 @@
       font-size: 0.96rem;
     }
 
-    /* Countdown */
     .timer {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -249,7 +331,6 @@
       animation: tickPop 0.35s ease;
     }
 
-    /* Info cards */
     .info-list {
       display: grid;
       gap: 12px;
@@ -371,13 +452,26 @@
 </head>
 <body>
 
-  <!-- جزيئات ذهبية هادية في الخلفية -->
   <canvas id="particles-canvas"></canvas>
 
-  <!-- ملف الأغنية في الخلفية بدون أي زرار -->
-  <audio id="bg-music" src="song.mp3" autoplay loop preload="auto"></audio>
+  <!-- ملف الأغنية في الخلفية بصوت عالي -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
 
-  <main class="page">
+  <!-- شاشة البداية -->
+  <div id="gate" class="gate">
+    <div class="gate-label">دعوة زفاف</div>
+    <div class="gate-names">
+      <span class="flourish">✦</span>زياد<span class="flourish">✦</span>
+      <span class="amp">❦</span>
+      <span class="flourish">✦</span>دنيا<span class="flourish">✦</span>
+    </div>
+    <button type="button" class="gate-btn" onclick="openInvitation()">
+      تفاصيل الدعوة
+    </button>
+  </div>
+
+  <!-- الدعوة الكاملة -->
+  <main id="page" class="page">
     <section class="hero">
       <svg class="corner tl" viewBox="0 0 60 60" fill="none">
         <path d="M2 58V14C2 7.37258 7.37258 2 14 2H58" stroke="currentColor" stroke-width="1.5"/>
@@ -401,7 +495,7 @@
       </svg>
 
       <div class="hero-inner">
-        <span class="hero-tag">SAVE THE DATE</span>
+        <span class="hero-tag">دعوة زفاف</span>
         <h1 class="hero-names">
           <span class="flourish">✦</span>زياد<span class="flourish">✦</span>
           <span class="amp">❦</span>
@@ -416,7 +510,7 @@
 
         <p class="hero-date">الثلاثاء 30 مارس 2027 • الساعة 7:00 مساءً</p>
         <p class="hero-venue">قاعة كنوز - الأميرية</p>
-        <a class="scroll-cta" href="#details">تفاصيل الدعوة ↓</a>
+        <a class="scroll-cta" href="#details">العداد والمكان ↓</a>
       </div>
     </section>
 
@@ -485,23 +579,23 @@
     const MAP_URL = "https://goo.gl/maps/YsqYKDZfAzkTzD616";
     const VENUE_NAME = "قاعة كنوز - الأميرية";
 
-    // تشغيل الأغنية تلقائياً في الخلفية
     const music = document.getElementById("bg-music");
-    music.volume = 0.5;
+    music.volume = 1.0; // أقصى صوت للأغنية
 
-    function tryPlayMusic() {
-      music.play().then(() => {
-        document.removeEventListener("click", tryPlayMusic);
-        document.removeEventListener("touchstart", tryPlayMusic);
-        document.removeEventListener("scroll", tryPlayMusic);
-      }).catch(() => {});
+    function openInvitation() {
+      document.getElementById("gate").classList.add("opened");
+      document.getElementById("page").classList.add("visible");
+
+      music.currentTime = 0;
+      music.volume = 1.0;
+      music.play().catch(() => {});
+
+      document.querySelectorAll(".reveal").forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight * 0.95) el.classList.add("show");
+      });
     }
-    tryPlayMusic();
-    document.addEventListener("click", tryPlayMusic, { passive: true });
-    document.addEventListener("touchstart", tryPlayMusic, { passive: true });
-    document.addEventListener("scroll", tryPlayMusic, { passive: true });
 
-    // ظهور تدريجي للأقسام مع السكرول
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -511,7 +605,6 @@
     }, { threshold: 0.15 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // العداد التنازلي
     const target = new Date(EVENT_ISO).getTime();
     function tick() {
       const diff = target - Date.now();
@@ -537,7 +630,6 @@
     tick();
     setInterval(tick, 1000);
 
-    // إضافة للتقويم (7 مساءً بتوقيت القاهرة = 17:00 UTC)
     function addCalendar() {
       const ics = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
@@ -571,7 +663,6 @@
       alert("تم نسخ اللينك");
     }
 
-    // جزيئات ذهبية هادية في الخلفية
     const canvas = document.getElementById("particles-canvas");
     const ctx = canvas.getContext("2d");
     const particles = [];
